@@ -84,7 +84,7 @@ HIRE-TRACK/
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/hire-track-ai.git
+git clone https://github.com/Ashishnetha/hire-track-ai.git
 cd hire-track-ai
 
 # Install dependencies
