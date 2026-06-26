@@ -7,7 +7,7 @@ const Resume = require("../models/resume");
 const{GoogleGenAI,ThinkingLevel} = require("@google/genai");
 const resume = require("../models/resume");
 const ai = new GoogleGenAI({
-    apiKey:"AIzaSyCAUvoYZtG613bpijilVlztqhWXhCWijsw"
+    apiKey: process.env.GOOGLE_API_KEY
 })
 
 exports.addApplication = (req,res) => {

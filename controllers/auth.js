@@ -4,7 +4,7 @@ const { sendPasswordResetEmail } = require("../utils/email");
 const {generateAuthToken,generateResetToken,verifyResetToken} = require("../utils/generateToken")
 const User = require("../models/users");
 
-const SECRET = "Ashish@2005";
+const SECRET = process.env.SECRET;
 
 exports.getSignIn = (req, res) => {
     res.render("sign-in");

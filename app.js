@@ -11,7 +11,7 @@ const {protect} = require("./middleware/auth");
 const{GoogleGenAI} = require("@google/genai");
 
 const ai = new GoogleGenAI({
-    apiKey:"AIzaSyCAUvoYZtG613bpijilVlztqhWXhCWijsw"
+    apiKey: process.env.GOOGLE_API_KEY
 })
 
 const storage = multer.diskStorage({
