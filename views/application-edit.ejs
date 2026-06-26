@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Application</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f5f7fa;
+    }
+    .card {
+      border-radius: 12px;
+    }
+    .form-title {
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container mt-5">
+    
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <div class="card shadow p-4">
+
+          <h3 class="text-center mb-4 form-title">Edit Application</h3>
+
+          <form action="/applications/edit" method="POST">
+
+            <!-- 🔥 Hidden ID -->
+            <input type="hidden" name="id" value="<%= app._id %>">
+
+            <!-- Company -->
+            <div class="mb-3">
+              <label class="form-label">Company</label>
+              <select name="company" class="form-select" required>
+                <option value="Google" <%= app.company === 'Google' ? 'selected' : '' %>>Google</option>
+                <option value="Amazon" <%= app.company === 'Amazon' ? 'selected' : '' %>>Amazon</option>
+                <option value="Microsoft" <%= app.company === 'Microsoft' ? 'selected' : '' %>>Microsoft</option>
+                <option value="Meta" <%= app.company === 'Meta' ? 'selected' : '' %>>Meta</option>
+              </select>
+            </div>
+
+            <!-- Role -->
+            <div class="mb-3">
+              <label class="form-label">Role</label>
+              <select name="role" class="form-select" required>
+                <option value="SDE Intern" <%= app.role === 'SDE Intern' ? 'selected' : '' %>>SDE Intern</option>
+                <option value="Frontend Intern" <%= app.role === 'Frontend Intern' ? 'selected' : '' %>>Frontend Intern</option>
+                <option value="Backend Intern" <%= app.role === 'Backend Intern' ? 'selected' : '' %>>Backend Intern</option>
+              </select>
+            </div>
+
+            <!-- Status -->
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              <select name="status" class="form-select" required>
+                <option value="Applied" <%= app.status === 'Applied' ? 'selected' : '' %>>Applied</option>
+                <option value="Interview" <%= app.status === 'Interview' ? 'selected' : '' %>>Interview</option>
+                <option value="Rejected" <%= app.status === 'Rejected' ? 'selected' : '' %>>Rejected</option>
+                <option value="Offer" <%= app.status === 'Offer' ? 'selected' : '' %>>Offer</option>
+              </select>
+            </div>
+
+            <!-- Date -->
+            <div class="mb-3">
+              <label class="form-label">Applied Date</label>
+              <input 
+                type="date" 
+                name="appliedDate" 
+                class="form-control" 
+                value="<%= app.appliedDate ? new Date(app.appliedDate).toISOString().split('T')[0] : '' %>"
+                required>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between">
+              <a href="/applications" class="btn btn-secondary">Cancel</a>
+              <button type="submit" class="btn btn-primary">Update Application</button>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

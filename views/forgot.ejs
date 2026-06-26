@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #f1f5f9;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+        }
+    </style>
+</head>
+
+<body>
+    <% if (error) { %>
+        <p style="color:red">
+            <%= error %>
+        </p>
+        <% } %>
+    
+            <% if (message) { %>
+                <p style="color:green">
+                    <%= message %>
+                </p>
+                <% } %>
+    <%- include('partials/navbar') %>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title mb-4 text-center">Forgot Password</h3>
+                <form action="/forgot" method="POST" novalidate>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required
+                            placeholder="you@example.com">
+                        <div class="invalid-feedback">Enter a valid email address.</div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                        <label class="form-check-label" for="remember">Remember me</label>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Reset Password</button>
+                    </div>
+                </form>
+            </div>
+                <div class="card-footer text-center small text-muted"><a href="/signin">Back to Sign In</a></div>
+        </div>
+
+        <script>
+            (function () {
+                'use strict'
+                const form = document.querySelector('form')
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })()
+        </script>
+</body>
+
+</html>

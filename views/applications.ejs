@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Applications</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f5f7fa;
+    }
+    .card {
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="d-flex justify-content-between mb-4">
+  <h2>Your Applications</h2>
+
+  <div>
+    <a href="/resume" class="btn btn-warning me-2">
+      🤖 Analyze Resume
+    </a>
+
+    <a href="/applications/add" class="btn btn-success">
+      + Add New
+    </a>
+  </div>
+</div>
+
+    <div class="card shadow p-3">
+
+      <table class="table table-striped align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Applied Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% if (applications.length === 0) { %>
+            <tr>
+              <td colspan="5" class="text-center">No Applications Found</td>
+            </tr>
+          <% } %>
+
+          <% applications.forEach(app => { %>
+            <tr>
+              <td><%= app.company %></td>
+              <td><%= app.role %></td>
+              <td>
+                <span class="badge 
+                  <%= app.status === 'Offer' ? 'bg-success' :
+                      app.status === 'Rejected' ? 'bg-danger' :
+                      app.status === 'Interview' ? 'bg-warning text-dark' :
+                      'bg-secondary' %>">
+                  <%= app.status %>
+                </span>
+              </td>
+              <td><%= app.appliedDate %></td>
+
+              <td>
+
+                <!-- EDIT -->
+                <a href="/applications/edit/<%=app._id%>" 
+                   class="btn btn-sm btn-primary">
+                  Edit
+                </a>
+
+                <!-- DELETE -->
+                <form action="/applications/delete/<%= app._id %>" 
+                      method="POST" 
+                      style="display:inline;">
+                  <button type="submit"
+                          class="btn btn-sm btn-danger"
+                          onclick="return confirm('Are you sure?')">
+                    Delete
+                  </button>
+                </form>
+
+              </td>
+            </tr>
+          <% }) %>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

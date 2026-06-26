@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Streaming Response</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    #output {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      min-height: 200px;
+      max-height: 600px;
+      overflow-y: auto;
+      border: 1px solid #dee2e6;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+  <h2 class="mb-4">🤖 AI Streaming Response</h2>
+
+  <div class="card p-4 shadow">
+    
+    <button id="startBtn" class="btn btn-primary mb-3" onclick="startStream()">
+      Start Stream
+    </button>
+
+    <div id="output">
+      <p class="text-muted">Click "Start Stream" to begin...</p>
+    </div>
+
+    <a href="/" class="btn btn-secondary mt-3">
+      Back to Home
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+function startStream() {
+    const outputDiv = document.getElementById('output');
+    const startBtn = document.getElementById('startBtn');
+    
+    outputDiv.innerHTML = '<p class="text-muted">Loading...</p>';
+    startBtn.disabled = true;
+    
+    const eventSource = new EventSource('/stream');
+    
+    eventSource.onmessage = function(event) {
+        // Remove loading message on first message
+        if (outputDiv.innerHTML.includes('Loading...')) {
+            outputDiv.innerHTML = '';
+        }
+        outputDiv.innerHTML += event.data;
+        // Auto-scroll to bottom
+        outputDiv.scrollTop = outputDiv.scrollHeight;
+    };
+    
+    eventSource.onerror = function() {
+        outputDiv.innerHTML += '<p class="text-success mt-3"><strong>✓ Stream completed</strong></p>';
+        eventSource.close();
+        startBtn.disabled = false;
+    };
+}
+</script>
+
+</body>
+</html>
